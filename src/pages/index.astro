@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import SiteQuote from '../components/SiteQuote.astro';
+import { site, profile, bookmarks, desktopApps, quotes, worldClocks } from '../config';
+---
+<BaseLayout
+  description={site.description}
+  home
+>
+  <!-- 桌面：电脑上为可拖动组件 + Dock + 应用窗口；窄屏自动变为卡片与图标网格 -->
+  <section class="dk-desktop" data-dk-desktop>
+    <!-- 组件：个人名片 -->
+    <div class="dk-widget dk-w-profile" data-dk-widget="profile">
+      <div class="dk-wh" data-dk-handle><span>个人名片</span><span class="dk-grip" aria-hidden="true">⠿</span></div>
+      <div class="dk-wb">
+        <div class="dk-profile">
+          <img class="dk-avatar" src={profile.avatar} alt={profile.name} width="56" height="56" loading="eager" decoding="async" data-author-avatar />
+          <div>
+            <h1 class="dk-name" data-author-name>{profile.name}</h1>
+            <div class="dk-role" data-author-role>{profile.role}</div>
+          </div>
+        </div>
+        <SiteQuote quote={quotes.home} />
+        <div class="dk-wp-row">
+          <button type="button" class="btn compact-btn" data-wallpaper-next title="随机切换下一张实景摄影壁纸">
+            <Icons name="wallpaper" /><span data-wallpaper-label>换壁纸</span>
+          </button>
+          <button type="button" class="btn compact-btn" data-wallpaper-toggle title="切换实景摄影或动态画卷">画卷</button>
+        </div>
+        <div class="dk-wp-caption" data-wallpaper-caption-bar>
+          <a href="/gallery/" data-wallpaper-title>动态画卷</a>
+          <span class="dk-muted dk-mono" data-wallpaper-exif>上传照片后可设为壁纸</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 组件：时钟与天气 -->
+    <div class="dk-widget dk-w-clock" data-dk-widget="clock">
+      <div class="dk-wh" data-dk-handle><span>时间与天气</span><span class="dk-grip" aria-hidden="true">⠿</span></div>
+      <div class="dk-wb">
+        <div class="dk-clock" data-hero-clock>--:--:--</div>
+        <div class="dk-date" data-hero-date>同步时间中...</div>
+        <div class="dk-weather" data-weather-box>
+          <Icons name="weather" />
+          <strong data-weather-temp>--°C</strong>
+          <span data-weather-desc>天气加载中</span>
+          <span class="dk-muted" data-weather-meta></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 组件：世界时钟 -->
+    <div class="dk-widget dk-w-world" data-dk-widget="world">
+      <div class="dk-wh" data-dk-handle><span>世界时钟</span><span class="dk-grip" aria-hidden="true">⠿</span></div>
+      <div class="dk-wb">
+        <ul class="dk-world" data-dk-world>
+          {worldClocks.map((c) => <li data-tz={c.tz}><span>{c.label}</span><strong>--:--</strong><em></em></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <!-- 组件：主机状态 -->
+    <div class="dk-widget dk-w-host" data-dk-widget="host">
+      <div class="dk-wh" data-dk-handle><span>主机状态</span><span class="dk-grip" aria-hidden="true">⠿</span></div>
+      <div class="dk-wb">
+        <div class="dk-host">
+          <div><span>节点</span><strong><i class="dot ok"></i>在线</strong></div>
+          <div><span>CPU</span><strong data-stat="cpu">--%</strong></div>
+          <div><span>内存</span><strong data-stat="mem">--%</strong></div>
+          <div><span>存储</span><strong data-stat="disk">--%</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 应用窗口层 -->
+    <div class="dk-windows" data-dk-windows></div>
+
+    <!-- Dock -->
+    <nav class="dk-dock" aria-label="应用" data-dk-dock>
+      {desktopApps.map((app) => (
+        <a
+          class="dk-app"
+          href={app.href || '#'}
+          data-dk-app={app.id}
+          data-dk-href={app.href}
+          style={`--tint:${app.tint}`}
+          title={app.label}
+        >
+          <span class="dk-app-icon"><Icons name={app.icon} /></span>
+          <span class="dk-app-label">{app.label}</span>
+          <i class="dk-app-dot" aria-hidden="true"></i>
+        </a>
+      ))}
+      <span class="dk-dock-sep" aria-hidden="true"></span>
+      <button type="button" class="dk-app dk-reset" data-dk-reset title="恢复组件默认布局" style="--tint:#24211b">
+        <span class="dk-app-icon">↺</span>
+        <span class="dk-app-label">重置布局</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- 窗口内容模板 -->
+  {desktopApps.map((app) => (
+    <div class="dk-tpl" data-dk-tpl={app.id} hidden>
+      <div class="dk-win-body">
+        <div class="dk-win-hero" style={`--tint:${app.tint}`}>
+          <span class="dk-app-icon"><Icons name={app.icon} /></span>
+          <div>
+            <h2>{app.label}</h2>
+            <p>{app.desc}</p>
+          </div>
+        </div>
+        {app.id === 'gallery' && (
+          <div class="home-gallery-strip dk-strip" data-home-gallery-strip>
+            <span class="dk-muted">还没有作品，登录站长后在摄影馆上传。</span>
+          </div>
+        )}
+        {app.id === 'library' && <div class="dk-covers" data-dk-library-preview><span class="dk-muted">加载书架中...</span></div>}
+        {app.id === 'bookmarks' && (
+          <div class="dk-bookmarks">
+            {bookmarks.map((group) => (
+              <div>
+                <h3>{group.category}</h3>
+                {group.items.map((item) => (
+                  <a href={item.url} target="_blank" rel="noopener noreferrer"><strong>{item.name}</strong><span>{item.desc}</span></a>
+                ))}
+              </div>
+            ))}
+          </div>
+        )}
+        {app.id === 'about' && <p class="dk-about" data-author-bio>{profile.bio}</p>}
+        {app.href && (
+          <div class="dk-win-actions">
+            <a class="btn primary" href={app.href}>进入{app.label} →</a>
+          </div>
+        )}
+      </div>
+    </div>
+  ))}
+</BaseLayout>
+
+<script src="../scripts/desktop.ts"></script>

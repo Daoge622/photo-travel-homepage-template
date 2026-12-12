@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="未找到" ogImage="/assets/og/og-default-1200x630.png">
+  <div class="wrap">
+    <section class="page-hero" data-reveal>
+      <div class="state-card">
+        <img src="/assets/states/state-error.svg" alt="" aria-hidden="true" />
+        <div class="eyebrow">404</div>
+        <h1 class="grad" style="margin-bottom:6px">这一页不在这里。</h1>
+        <p class="lede">链接可能已失效，或地址写错了。</p>
+        <div class="actions" style="margin-top:8px">
+          <a class="btn" href="/">回到首页</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,26 @@
+[Unit]
+Description=Photo & Travel Homepage API (gallery, library, weather)
+After=network.target
+
+[Service]
+Type=simple
+User=photohub
+Group=photohub
+WorkingDirectory=/opt/photo-hub/api
+# 站长口令、天气坐标等写在这个文件里（权限 600，不要提交到 Git）
+EnvironmentFile=/etc/photo-hub.env
+Environment=HUB_API_DIR=/opt/photo-hub/api/data
+Environment=HUB_API_BIND=127.0.0.1
+Environment=HUB_API_PORT=8084
+ExecStart=/usr/bin/python3 /opt/photo-hub/api/hub-api.py
+Restart=on-failure
+RestartSec=3
+MemoryMax=160M
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/photo-hub/api/data
+
+[Install]
+WantedBy=multi-user.target

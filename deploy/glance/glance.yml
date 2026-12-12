@@ -1,0 +1,168 @@
+server:
+  host: 127.0.0.1
+  port: 8081
+  proxied: true
+  base-url: /glance
+  assets-path: /opt/photo-hub/glance/assets
+
+branding:
+  app-name: "资讯"
+  logo-text: "资讯"
+  logo-url: /glance/assets/sparkle.svg?v=20261212-gold
+  favicon-url: /glance/assets/sparkle.svg?v=20261212-gold
+  app-background-color: "#08080a"
+  hide-footer: false
+  custom-footer: |
+    <p><a href="/">返回主页</a></p>
+
+theme:
+  light: false
+  background-color: 240 12 4
+  primary-color: 40 68 69
+  positive-color: 158 66 50
+  negative-color: 358 84 65
+  contrast-multiplier: 1.08
+  custom-css-file: /assets/hub.css?v=20261212-gold
+  disable-picker: true
+
+pages:
+  - name: 首页
+    columns:
+      - size: small
+        widgets:
+          - type: clock
+            hour-format: 24h
+
+          - type: server-stats
+            servers:
+              - type: local
+                name: 本机
+                hide-swap: false
+                hide-mountpoints-by-default: true
+                mountpoints:
+                  "/":
+                    name: 系统盘
+                    hide: false
+
+          - type: bookmarks
+            groups:
+              - title: 本站
+                same-tab: true
+                links:
+                  - title: 主页
+                    url: /
+                  - title: 摄影馆
+                    url: /gallery/
+                  - title: 图书馆
+                    url: /library/
+                  - title: 关于
+                    url: /about/
+              - title: 常用
+                links:
+                  - title: GitHub
+                    url: https://github.com/
+                  - title: 黑客新闻
+                    url: https://news.ycombinator.com/
+                  - title: 少数派
+                    url: https://sspai.com/
+                  - title: Solidot
+                    url: https://www.solidot.org/
+                  - title: 量子位
+                    url: https://www.qbitai.com/
+                  - title: IT之家
+                    url: https://www.ithome.com/
+
+      - size: full
+        widgets:
+          - type: rss
+            title: AI 资讯
+            style: detailed-list
+            limit: 16
+            collapse-after: 9
+            cache: 15m
+            feeds:
+              - url: "https://www.leiphone.com/feed"
+                title: 雷峰网
+              - url: "https://huggingface.co/blog/feed.xml"
+                title: Hugging Face
+              - url: "https://blog.google/technology/ai/rss/"
+                title: Google AI
+              - url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+                title: The Verge AI
+              - url: "https://news.mit.edu/rss/topic/artificial-intelligence2"
+                title: MIT AI
+
+          - type: group
+            widgets:
+              - type: rss
+                title: 量子位
+                limit: 10
+                collapse-after: 6
+                cache: 15m
+                feeds:
+                  - url: "https://www.qbitai.com/feed"
+                    title: 量子位
+              - type: rss
+                title: 黑客新闻
+                limit: 15
+                collapse-after: 8
+                cache: 15m
+                feeds:
+                  - url: "https://news.ycombinator.com/rss"
+                    title: Hacker News
+              - type: rss
+                title: 科技资讯
+                style: detailed-list
+                limit: 16
+                collapse-after: 8
+                cache: 15m
+                feeds:
+                  - url: "https://sspai.com/feed"
+                    title: 少数派
+                  - url: "https://www.solidot.org/index.rss"
+                    title: Solidot
+                  - url: "https://www.ithome.com/rss/"
+                    title: IT之家
+                  - url: "https://www.36kr.com/feed"
+                    title: 36氪
+                  - url: "https://www.infoq.cn/feed"
+                    title: InfoQ 中文
+                  - url: "https://www.ifanr.com/feed"
+                    title: 爱范儿
+                  - url: "https://www.oschina.net/news/rss"
+                    title: OSChina
+                  - url: "https://www.ruanyifeng.com/blog/atom.xml"
+                    title: 阮一峰的网络日志
+                  - url: "https://feeds.arstechnica.com/arstechnica/index"
+                    title: Ars Technica
+                  - url: "https://www.theverge.com/rss/index.xml"
+                    title: The Verge
+
+      - size: small
+        widgets:
+          - type: custom-api
+            title: GitHub 热门项目
+            cache: 12h
+            url: https://api.github.com/search/repositories?q=stars:>=10000&sort=stars&order=desc&per_page=12
+            headers:
+              Accept: application/vnd.github+json
+              User-Agent: photo-hub-glance
+            template: |
+              <ul class="list list-gap-10 collapsible-container" data-collapse-after="8">
+              {{ range .JSON.Array "items" }}
+                <li>
+                  <a class="size-h4 color-primary-if-not-visited" href="{{ .String "html_url" }}" target="_blank" rel="noreferrer">{{ .String "full_name" }}</a>
+                  <ul class="list-horizontal-text">
+                    <li>★ {{ .Int "stargazers_count" | formatNumber }}</li>
+                  </ul>
+                </li>
+              {{ end }}
+              </ul>
+
+          - type: releases
+            title: 项目更新
+            cache: 12h
+            repositories:
+              - glanceapp/glance
+              - withastro/astro
+              - caddyserver/caddy

@@ -1,0 +1,306 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import SiteQuote from '../components/SiteQuote.astro';
+import { quotes, cityPresets } from '../config';
+---
+<BaseLayout
+  title="摄影作品馆"
+  description="个人摄影作品馆：瀑布流相册、全屏灯箱、EXIF 参数与一键设为首页背景。"
+  ogImage="/assets/og/og-gallery-1200x630.png"
+>
+  <!-- 极简紧凑顶栏：打开直接看瀑布流大图 -->
+  <section class="section compact-top-section">
+    <div class="subpage-bar reveal">
+      <div class="sb-title-group">
+        <img
+          src="/assets/objects/obj-gallery-camera.webp"
+          alt=""
+          width="48"
+          height="48"
+          class="sb-mini-obj"
+        />
+        <div>
+          <h1>摄影馆</h1>
+        </div>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="摄影作品分类筛选" data-gallery-filters>
+        <button type="button" class="filter-tab active" data-filter="all">全部</button>
+        <button type="button" class="filter-tab" data-filter="风光">风光</button>
+        <button type="button" class="filter-tab" data-filter="城市">城市</button>
+        <button type="button" class="filter-tab" data-filter="生灵">生灵</button>
+        <button type="button" class="filter-tab" data-filter="日常">日常</button>
+      </div>
+
+      <div class="sb-actions">
+        <button type="button" class="btn primary compact-btn" aria-expanded="true" aria-controls="gallery-map-panel" data-gallery-map-toggle>
+          <span>足迹地图</span>
+        </button>
+        <button type="button" class="btn compact-btn" data-gallery-random-wp>
+          <Icons name="wallpaper" />
+          <span>随机设为背景</span>
+        </button>
+        <button type="button" class="btn primary compact-btn" data-gallery-upload-btn>
+          <Icons name="upload" />
+          <span>上传作品</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 交互式 3D 地球与高精街道/矢量足迹地图面板（默认展开，点击“足迹地图”可折叠） -->
+    <div id="gallery-map-panel" data-gallery-map-panel style="margin-top: 16px;">
+      <div class="card gallery-map-card" data-gallery-map-card>
+        <div class="gm-head">
+          <div class="gm-title">
+            <h2>足迹地图</h2>
+            <SiteQuote quote={quotes.gallery} />
+          </div>
+          <div class="gm-controls">
+            <button type="button" class="filter-tab active" data-map-scope="globe">3D 地球仪</button>
+            <button type="button" class="filter-tab" data-map-scope="street">街道地图</button>
+            <button type="button" class="filter-tab" data-map-scope="sat">卫星航拍</button>
+            <button type="button" class="filter-tab" data-map-scope="flat">世界矢量</button>
+            <button type="button" class="filter-tab" data-map-scope="china">中国视角</button>
+            <button type="button" class="btn compact-btn" data-map-spin-toggle>暂停自转</button>
+            <button type="button" class="btn compact-btn" data-map-fullscreen-toggle>全屏大图 ⛶</button>
+            <button type="button" class="btn compact-btn" data-map-reset-filter hidden>显示全部作品</button>
+          </div>
+        </div>
+        <div class="gm-body gm-body-wide">
+          <div class="gm-canvas-wrap gm-canvas-large" data-gallery-map-svg></div>
+          <div class="gm-bottom-bar">
+            <div class="gm-loc-strip" data-gallery-map-list></div>
+            <div class="gm-zoom-bar">
+              <button type="button" class="btn compact-btn" data-map-zoom-in title="放大看细节">＋ 放大</button>
+              <button type="button" class="btn compact-btn" data-map-zoom-out title="缩小视角">－ 缩小</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 站长私密上传面板（默认隐藏，点击“上传作品”展开） -->
+    <div id="upload-panel" data-gallery-admin-panel hidden style="margin-top: 16px;">
+      <div class="card admin-upload-card">
+        <div class="admin-panel-head">
+          <div>
+            <h3>上传作品</h3>
+          </div>
+          <button type="button" class="btn compact-btn" data-gallery-upload-close>收起</button>
+        </div>
+
+        <form data-gallery-upload-form class="gallery-upload-form">
+          <div class="upload-dropzone" data-upload-dropzone>
+            <input
+              type="file"
+              name="file"
+              id="gallery-file-input"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.tif,.tiff,.nef,.cr2,.cr3,.arw,.dng,.raf,.rw2,.orf,.pef,.srw"
+              required
+              class="sr-only-input"
+              data-upload-file-input
+            />
+            <input
+              type="file"
+              name="paired_file"
+              id="gallery-raw-input"
+              accept="image/jpeg,image/png,image/webp,image/heic,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.tif,.tiff,.nef,.cr2,.cr3,.arw,.dng,.raf,.rw2,.orf,.pef,.srw"
+              class="sr-only-input"
+              data-upload-raw-input
+            />
+            <div class="dropzone-title" data-upload-filename>拖拽或点击选择相机原图或 RAW（单文件上限 200MB）</div>
+            <div class="dropzone-sub" data-upload-raw-filename>支持同时配对附带一张 RAW 原片（.NEF / .CR2 / .CR3 / .ARW / .DNG 等）或完整 JPEG</div>
+            <div class="upload-pick-row">
+              <label for="gallery-file-input" class="btn primary compact-btn" style="cursor:pointer">
+                选择主文件 (原图 / RAW)
+              </label>
+              <label for="gallery-raw-input" class="btn compact-btn" style="cursor:pointer">
+                + 配对原图 / RAW (可选)
+              </label>
+            </div>
+          </div>
+
+          <div class="upload-fields-grid">
+            <div class="field-group">
+              <label class="field-label">作品标题</label>
+              <input type="text" name="title" class="input-control compact-input" placeholder="例如：云海破晓" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label">分类</label>
+              <select name="category" class="input-control compact-input">
+                <option value="风光">风光</option>
+                <option value="城市">城市</option>
+                <option value="生灵">生灵</option>
+                <option value="日常">日常</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label">拍摄地点</label>
+              <input type="text" name="location" class="input-control compact-input" placeholder="例如：川西 · 牛背山" />
+            </div>
+            <div class="field-group">
+              <label class="field-label">拍摄日期（留空自动读取 EXIF）</label>
+              <input type="text" name="taken_at" class="input-control compact-input" placeholder="YYYY-MM-DD HH:MM" />
+            </div>
+            <div class="field-group span-full">
+              <label class="field-label">一句话介绍（可选）</label>
+              <input type="text" name="story" class="input-control compact-input" placeholder="记录当时的光线或拍摄心情..." />
+            </div>
+            <div class="field-group">
+              <label class="field-label">机身 / 镜头（留空自动读取 EXIF）</label>
+              <div class="input-row">
+                <input type="text" name="camera" class="input-control compact-input" placeholder="机身" />
+                <input type="text" name="lens" class="input-control compact-input" placeholder="镜头" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">焦距 / 光圈 / 快门 / ISO（留空自动读取）</label>
+              <div class="exif-mini-inputs">
+                <input type="text" name="focal_length" class="input-control compact-input" placeholder="35mm" />
+                <input type="text" name="aperture" class="input-control compact-input" placeholder="f/8.0" />
+                <input type="text" name="shutter" class="input-control compact-input" placeholder="1/250s" />
+                <input type="text" name="iso" class="input-control compact-input" placeholder="100" />
+              </div>
+            </div>
+            <div class="field-group span-full upload-checks-inline">
+              <label class="check-label"><input type="checkbox" name="is_public" value="1" checked /><span>公开展示</span></label>
+              <label class="check-label"><input type="checkbox" name="is_wallpaper" value="1" checked /><span>加入首页背景池</span></label>
+              <label class="check-label"><input type="checkbox" name="is_pinned" value="1" /><span>锁定为全站默认背景</span></label>
+              <button type="submit" class="btn primary compact-btn" data-upload-submit-btn style="margin-left:auto">
+                <Icons name="upload" />
+                <span>立即上传</span>
+              </button>
+            </div>
+          </div>
+          <div class="form-feedback" data-upload-feedback></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 瀑布流相册容器 (Masonry Grid) -->
+    <div class="masonry-grid" data-gallery-grid style="margin-top: 20px;">
+    </div>
+
+    <!-- 极简一行器材与作品说明注脚 -->
+    <div class="credits-footnote">
+      <span data-gallery-count>还没有作品，登录站长后点「上传作品」开始</span>
+    </div>
+  </section>
+
+  <!-- 全屏灯箱 + EXIF 详情 + 设为首页背景 -->
+  <div class="lightbox-backdrop" data-lightbox hidden>
+    <div class="lightbox-shell" role="dialog" aria-modal="true" aria-label="摄影作品全屏浏览">
+      <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭全屏预览">✕</button>
+      <button type="button" class="lightbox-nav prev" data-lightbox-prev aria-label="上一张">‹</button>
+      <button type="button" class="lightbox-nav next" data-lightbox-next aria-label="下一张">›</button>
+
+      <div class="lightbox-stage">
+        <img class="lightbox-img" data-lightbox-img src="" alt="" />
+      </div>
+
+      <aside class="lightbox-sidebar">
+        <div class="lb-head">
+          <div class="lb-badges">
+            <span class="chip" data-lb-category>云海</span>
+            <span class="chip" data-lb-resolution>1920 × 1080</span>
+            <span class="chip lb-private-badge" data-lb-private hidden>私密</span>
+          </div>
+          <h2 data-lb-title>作品标题</h2>
+          <div class="lb-loc" data-lb-location>拍摄地点</div>
+        </div>
+
+        <p class="lb-story" data-lb-story>拍摄手记...</p>
+
+        <div class="lb-exif-card">
+          <div class="lb-exif-head">
+            <Icons name="aperture" />
+            <span>EXIF 拍摄参数</span>
+          </div>
+          <div class="lb-exif-grid">
+            <div class="exif-cell"><span>相机</span><strong data-lb-camera>--</strong></div>
+            <div class="exif-cell"><span>镜头</span><strong data-lb-lens>--</strong></div>
+            <div class="exif-cell"><span>焦距</span><strong data-lb-focal>--</strong></div>
+            <div class="exif-cell"><span>光圈</span><strong data-lb-aperture>--</strong></div>
+            <div class="exif-cell"><span>快门</span><strong data-lb-shutter>--</strong></div>
+            <div class="exif-cell"><span>ISO</span><strong data-lb-iso>--</strong></div>
+            <div class="exif-cell span-2"><span>拍摄时间</span><strong data-lb-date>--</strong></div>
+          </div>
+        </div>
+
+        <div class="lb-actions">
+          <button type="button" class="btn primary compact-btn" data-lb-set-wallpaper>
+            <Icons name="wallpaper" />
+            <span data-lb-wp-text>设为首页背景</span>
+          </button>
+          <a class="btn compact-btn" data-lb-download-preview href="#" download>下载 WebP</a>
+          <a class="btn compact-btn" data-lb-download-orig href="#" download hidden>下载完整原图</a>
+          <a class="btn compact-btn" data-lb-download-raw href="#" download hidden>下载 RAW</a>
+        </div>
+
+        <div class="lb-admin-box" data-lb-admin-box hidden>
+          <div class="lb-admin-btns">
+            <button type="button" class="btn compact-btn" data-lb-edit-toggle>编辑地点/故事</button>
+            <button type="button" class="btn compact-btn" data-lb-pin-global>锁为全站背景</button>
+            <button type="button" class="btn compact-btn" data-lb-toggle-public>公开/私密</button>
+            <button type="button" class="btn compact-btn danger-btn" data-lb-delete>删除</button>
+          </div>
+          <form class="lb-edit-form" data-lb-edit-form hidden>
+            <label class="field-label">作品标题</label>
+            <input type="text" name="title" class="input-control compact-input" required />
+            <div class="lb-edit-row">
+              <div>
+                <label class="field-label">分类</label>
+                <select name="category" class="input-control compact-input">
+                  <option value="landscape">风光</option>
+                  <option value="city">城市</option>
+                  <option value="wildlife">生灵</option>
+                  <option value="daily">日常</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">常用城市坐标速填</label>
+                <select class="input-control compact-input" data-lb-city-preset>
+                  <option value="">-- 选择城市填入 --</option>
+                  {cityPresets.map((c) => <option value={`${c.lat},${c.lng},${c.name}`}>{c.name} ({c.lat.toFixed(2)}, {c.lng.toFixed(2)})</option>)}
+                </select>
+              </div>
+            </div>
+            <label class="field-label">拍摄地点名称</label>
+            <input type="text" name="location" class="input-control compact-input" placeholder="例如：杭州 · 西湖断桥" />
+            <div class="lb-edit-row">
+              <div>
+                <label class="field-label">纬度 (Lat)</label>
+                <input type="number" step="0.0001" name="lat" class="input-control compact-input" placeholder="如 29.5630" />
+              </div>
+              <div>
+                <label class="field-label">经度 (Lng)</label>
+                <input type="number" step="0.0001" name="lng" class="input-control compact-input" placeholder="如 106.5516" />
+              </div>
+            </div>
+            <label class="field-label">拍摄故事 / 手记</label>
+            <textarea name="story" rows="3" class="input-control compact-input" placeholder="记录当时的光线、故事或心情..."></textarea>
+            <div class="lb-edit-actions">
+              <span class="form-feedback" data-lb-edit-feedback></span>
+              <button type="submit" class="btn primary compact-btn">保存修改</button>
+            </div>
+          </form>
+
+          <div class="lb-attach-box" data-lb-attach-box>
+            <label class="field-label">补传 / 替换完整原图或 RAW 原片</label>
+            <div class="lb-attach-row">
+              <input
+                type="file"
+                class="input-control compact-input"
+                accept="image/jpeg,image/png,image/webp,image/heic,image/tiff,.jpg,.jpeg,.png,.webp,.heic,.tif,.tiff,.nef,.cr2,.cr3,.arw,.dng,.raf,.rw2,.orf,.pef,.srw"
+                data-lb-attach-input
+              />
+              <button type="button" class="btn primary compact-btn" data-lb-attach-btn>上传归档</button>
+            </div>
+            <span class="form-feedback" data-lb-attach-feedback>JPEG 与 RAW 可分别独立上传，上限 200MB</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

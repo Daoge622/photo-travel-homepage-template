@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="资讯"
+  description="Glance 信息仪表盘：AI 与科技资讯、Hacker News、GitHub 热门项目和服务器状态。"
+  ogImage="/assets/og/og-news-1200x630.png"
+>
+  <div class="wrap-wide">
+    <section class="section compact-top-section news-page-section" data-reveal>
+      <div class="subpage-bar" style="margin-bottom: 14px;">
+        <div class="sb-title-group">
+          <img
+            src="/assets/objects/obj-news.webp"
+            alt=""
+            width="44"
+            height="44"
+            class="sb-mini-obj"
+          />
+          <div>
+            <h1>资讯</h1>
+          </div>
+        </div>
+
+        <div class="sb-actions">
+          <div class="pill" data-health="/api/health/glance" data-state="unknown">
+            <span class="dot" aria-hidden="true"></span>
+            <span class="state" data-state-label>运行中</span>
+          </div>
+          <a class="btn primary compact-btn" href="/glance/">全屏浏览 ↗</a>
+        </div>
+      </div>
+
+      <div class="panel news-frame-panel">
+        <div class="frame news-frame">
+          <iframe src="/glance/" title="Glance 资讯仪表盘" loading="eager" referrerpolicy="no-referrer"></iframe>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

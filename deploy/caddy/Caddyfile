@@ -1,0 +1,107 @@
+# Photo & Travel Homepage · Caddy 配置
+# 把 example.com 换成你的域名（install.sh 会自动替换）。Caddy 会自动申请并续期 HTTPS 证书，
+# 需要服务器开放 80 和 443 端口，且域名的 A 记录已指向服务器 IP。
+
+{
+	# 证书到期提醒邮箱（可选）
+	# email you@example.com
+
+	# 可选：如果域名开了 Cloudflare 代理（橙色云朵），取消下面 4 行注释，
+	# 让登录限流按访客真实 IP 计算（IP 段来源 https://www.cloudflare.com/ips/），
+	# 并把 Cloudflare 的 SSL/TLS 模式设为 Full (strict)。
+	# servers {
+	# 	trusted_proxies static 173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32
+	# 	client_ip_headers CF-Connecting-IP
+	# }
+}
+
+(photo_site) {
+	header {
+		X-Content-Type-Options nosniff
+		X-Frame-Options SAMEORIGIN
+		Referrer-Policy strict-origin-when-cross-origin
+		-Server
+	}
+
+	# 后台接口、资讯台、原图 / RAW / 书籍文件不让搜索引擎收录
+	@private_paths path /api/* /glance/* /media/gallery/original/* /media/gallery/raw/* /media/library/file/*
+	header @private_paths X-Robots-Tag "noindex, nofollow"
+
+	# 页面 HTML 每次都向服务器确认更新，改版后访客不会看到旧页面
+	@html_pages path / */ *.html
+	header @html_pages Cache-Control "no-cache"
+
+	encode gzip zstd
+
+	# 改版后让访客浏览器清一次本站缓存（前端每个浏览器只调用一次）
+	handle /api/cache-reset {
+		header Clear-Site-Data `"cache"`
+		header Cache-Control no-store
+		respond 204
+	}
+
+	handle /api/health/hub {
+		header Content-Type application/json
+		header Cache-Control no-store
+		respond `{"ok":true,"service":"hub"}` 200
+	}
+
+	handle /api/health/glance {
+		rewrite * /
+		reverse_proxy 127.0.0.1:8081 {
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 2s
+			}
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	# 主机状态（CPU / 内存 / 磁盘），由 photo-hub-stats.timer 每分钟生成
+	handle /api/stats.json {
+		root * /opt/photo-hub/stats
+		rewrite * /stats.json
+		header Cache-Control no-store
+		header Content-Type application/json
+		file_server
+	}
+
+	@hub_api path /api/gallery* /api/admin* /api/library* /api/profile* /api/weather /api/health/hub-api /media/gallery/* /media/library/* /media/profile/*
+	handle @hub_api {
+		request_body {
+			max_size 220MB
+		}
+		reverse_proxy 127.0.0.1:8084 {
+			header_up X-Forwarded-For {client_ip}
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+			transport http {
+				dial_timeout 3s
+				response_header_timeout 180s
+			}
+		}
+	}
+
+	handle_path /glance* {
+		reverse_proxy 127.0.0.1:8081 {
+			header_up X-Forwarded-For {client_ip}
+			header_up X-Forwarded-Proto {scheme}
+			header_up X-Forwarded-Host {host}
+		}
+	}
+
+	handle {
+		root * /opt/photo-hub/www
+		try_files {path} {path}/ {path}/index.html
+		file_server
+	}
+}
+
+example.com {
+	import photo_site
+}
+
+www.example.com {
+	redir https://example.com{uri} permanent
+}
+

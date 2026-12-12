@@ -1,0 +1,253 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  home?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage = '/assets/og/og-default-1200x630.png',
+  noindex = false,
+  home = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.nameZh}`;
+const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImageUrl = new URL(ogImage, site.url).toString();
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="theme-color" content="#0b0b0e" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Open Graph & Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.svg?v=20261212-gold" type="image/svg+xml" />
+    <link rel="icon" href="/assets/brand/favicon-32.png?v=20261212-gold" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png?v=20261212-gold" sizes="180x180" />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{fullTitle}</title>
+    <ClientRouter />
+  </head>
+  <body data-home={home ? '' : undefined}>
+    <div class="stage" aria-hidden="true" transition:persist>
+      <div class="wallpaper-layer" data-wallpaper-layer>
+        <img class="wallpaper-img" data-wallpaper-img alt="" decoding="async" />
+        <div class="wallpaper-scrim"></div>
+      </div>
+      <div class="sky-wash"></div>
+      <div class="cloud-veil cloud-veil-a"></div>
+      <div class="cloud-veil cloud-veil-b"></div>
+      <svg class="landscape-canvas" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="ridgeFarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ridge-far)" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="var(--ridge-far)" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="ridgeMidGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--ridge-mid)" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="var(--ridge-mid)" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="cloudSeaGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="var(--mist-tint)" stop-opacity="0" />
+            <stop offset="32%" stop-color="var(--mist-tint)" stop-opacity="0.55" />
+            <stop offset="68%" stop-color="var(--mist-tint)" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="var(--mist-tint)" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="seaBackGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sea-1)" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="var(--sea-1)" stop-opacity="0.02" />
+          </linearGradient>
+          <linearGradient id="seaFrontGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="var(--sea-2)" stop-opacity="0.16" />
+            <stop offset="100%" stop-color="var(--sea-2)" stop-opacity="0.02" />
+          </linearGradient>
+        </defs>
+
+        <!-- 远山层峦 -->
+        <g class="layer-ridge-far">
+          <path
+            d="M-120 530 C 140 420, 310 385, 510 435 C 690 480, 820 350, 1060 390 C 1270 425, 1450 475, 1740 410 L 1740 900 L -120 900 Z"
+            fill="url(#ridgeFarGrad)"
+          />
+          <path
+            d="M-120 530 C 140 420, 310 385, 510 435 C 690 480, 820 350, 1060 390 C 1270 425, 1450 475, 1740 410"
+            fill="none"
+            stroke="var(--ridge-stroke)"
+            stroke-width="1.2"
+            opacity="0.35"
+          />
+        </g>
+
+        <!-- 云海腰纱 -->
+        <g class="layer-cloud-sea">
+          <path
+            d="M-160 515 Q 240 465, 580 510 T 1240 492 T 1760 518 L 1760 660 Q 1280 610, 840 645 T -160 620 Z"
+            fill="url(#cloudSeaGrad)"
+          />
+        </g>
+
+        <!-- 近山苍翠轮廓 -->
+        <g class="layer-ridge-mid">
+          <path
+            d="M-120 605 C 180 520, 410 565, 650 500 C 890 435, 1110 535, 1380 485 C 1510 460, 1630 495, 1740 520 L 1740 900 L -120 900 Z"
+            fill="url(#ridgeMidGrad)"
+          />
+          <path
+            d="M-120 605 C 180 520, 410 565, 650 500 C 890 435, 1110 535, 1380 485 C 1510 460, 1630 495, 1740 520"
+            fill="none"
+            stroke="var(--ridge-stroke)"
+            stroke-width="1.4"
+            opacity="0.45"
+          />
+        </g>
+
+        <!-- 大海潮汐多层丝绸波纹 -->
+        <g class="layer-sea-back">
+          <path
+            d="M-200 678 C 120 638, 390 715, 760 670 C 1110 628, 1380 704, 1800 664 L 1800 920 L -200 920 Z"
+            fill="url(#seaBackGrad)"
+          />
+          <path
+            d="M-200 678 C 120 638, 390 715, 760 670 C 1110 628, 1380 704, 1800 664"
+            fill="none"
+            stroke="var(--wave-line)"
+            stroke-width="1.35"
+            opacity="0.48"
+          />
+        </g>
+
+        <g class="layer-sea-front">
+          <path
+            d="M-200 742 C 180 782, 470 704, 860 748 C 1220 788, 1510 718, 1820 752 L 1820 920 L -200 920 Z"
+            fill="url(#seaFrontGrad)"
+          />
+          <path
+            d="M-200 742 C 180 782, 470 704, 860 748 C 1220 788, 1510 718, 1820 752"
+            fill="none"
+            stroke="var(--wave-line)"
+            stroke-width="1.5"
+            opacity="0.58"
+          />
+          <path
+            d="M-180 806 C 240 770, 580 842, 980 796 C 1320 758, 1580 825, 1840 792"
+            fill="none"
+            stroke="var(--wave-line)"
+            stroke-width="1.1"
+            opacity="0.35"
+          />
+        </g>
+      </svg>
+    </div>
+    <Nav />
+    <main transition:animate="fade">
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- 全局私密管理认证弹窗 -->
+    <div class="modal-backdrop" data-admin-modal hidden>
+      <div class="modal-card admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="modal-head">
+          <div>
+            <span class="kicker"><span class="kicker-dot"></span>OWNER ONLY · 私密管理</span>
+            <h3 id="admin-modal-title">站长管理模式</h3>
+          </div>
+          <button type="button" class="icon-close-btn" data-admin-close aria-label="关闭">✕</button>
+        </div>
+        <div data-admin-guest-view>
+          <p class="modal-desc">
+            访客可以自由浏览摄影作品和书架。输入站长口令后，可以<strong>上传与编辑照片、管理图书馆、修改个人资料、设置首页壁纸</strong>。
+          </p>
+          <form data-admin-login-form class="admin-form">
+            <label class="field-label" for="admin-password-input">管理口令</label>
+            <input
+              id="admin-password-input"
+              type="password"
+              name="password"
+              class="input-control"
+              placeholder="请输入站长管理口令..."
+              autocomplete="current-password"
+              required
+            />
+            <div class="form-feedback" data-admin-feedback></div>
+            <div class="modal-actions">
+              <button type="button" class="btn" data-admin-close>取消</button>
+              <button type="submit" class="btn primary">解锁管理权限</button>
+            </div>
+          </form>
+        </div>
+        <div data-admin-authed-view hidden>
+          <div class="admin-status-banner">
+            <span class="dot ok"></span>
+            <span>当前已处于<strong>站长管理模式</strong>（会话有效期 30 天）</span>
+          </div>
+          <div class="admin-quick-links">
+            <a href="/gallery/#upload" class="btn primary" data-admin-go-upload>上传新摄影作品</a>
+            <a href="/library/" class="btn">管理图书馆</a>
+            <button type="button" class="btn" data-admin-logout>退出管理模式</button>
+          </div>
+          <hr class="modal-divider" />
+          <form data-admin-passwd-form class="admin-form">
+            <label class="field-label" for="admin-new-password">修改站长管理口令</label>
+            <div class="input-row">
+              <input
+                id="admin-new-password"
+                type="password"
+                name="new_password"
+                class="input-control"
+                placeholder="输入新口令（至少 6 位）"
+                minlength="6"
+                required
+              />
+              <button type="submit" class="btn">更新口令</button>
+            </div>
+            <div class="form-feedback" data-admin-passwd-feedback></div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script is:inline>
+      // 改版后每个浏览器只做一次：让服务器清掉本站的旧缓存，防止点进子页面看到改版前的旧页面
+      try {
+        var CACHE_V = "1"; // 网站大改版后改一下这个值，访客浏览器会清一次旧缓存
+        if (localStorage.getItem("hub_cache_v") !== CACHE_V) {
+          fetch("/api/cache-reset", { cache: "no-store" }).then(function (r) {
+            if (r.ok) localStorage.setItem("hub_cache_v", CACHE_V);
+          });
+        }
+      } catch (e) {}
+    </script>
+    <script src="../scripts/live.ts"></script>
+  </body>
+</html>

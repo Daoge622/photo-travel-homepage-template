@@ -1,0 +1,32 @@
+---
+import Icons from './Icons.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  kicker: string;
+  description: string;
+  href: string;
+  health?: string;
+  icon: 'news' | 'games' | 'tools' | 'hub';
+  external?: boolean;
+  alt?: boolean;
+  cta?: string;
+}
+const { title, kicker, description, href, health, icon, external, alt, cta = '进入' } = Astro.props;
+---
+<a class:list={['card', alt && 'alt']} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <div class="card-icon"><Icons name={icon} /></div>
+  <div class="card-kicker">{kicker}</div>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  {health && (
+    <div class="pill" style="margin-top:16px" data-health={health} data-state="unknown">
+      <span class="dot"></span>
+      <span data-state-label>检测中</span>
+    </div>
+  )}
+  <div class="actions" style="margin-top:16px">
+    <span class="btn-ghost btn" style="padding:8px 14px;font-size:13px">{cta}{external ? ' ↗' : ''}</span>
+  </div>
+</a>

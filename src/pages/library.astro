@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import SiteQuote from '../components/SiteQuote.astro';
+import { quotes } from '../config';
+---
+<BaseLayout
+  title="数字图书馆"
+  description="数字图书馆：收藏的书籍、文章与读书笔记。"
+>
+  <section class="section compact-top-section">
+    <div class="subpage-bar">
+      <div class="sb-title-group">
+        <div class="card-icon" style="margin:0;flex:none"><Icons name="book" /></div>
+        <div>
+          <h1>数字图书馆</h1>
+        </div>
+      </div>
+      <div class="sb-actions" data-lib-admin hidden>
+        <label class="btn primary compact-btn">
+          <Icons name="upload" /><span>上传电子书</span>
+          <input type="file" data-lib-upload multiple accept=".pdf,.epub,.mobi,.azw3,.txt" hidden />
+        </label>
+        <button type="button" class="btn compact-btn" data-lib-add-article>添加文章</button>
+      </div>
+    </div>
+
+    <div class="lib-toolbar">
+      <SiteQuote quote={quotes.library} />
+      <input class="input-control lib-search" type="search" placeholder="搜索书名、作者、标签" aria-label="搜索书名、作者或标签" data-lib-search />
+    </div>
+    <div class="lib-filters" role="group" aria-label="馆藏分类" data-lib-filters></div>
+    <p class="app-sub" data-lib-meta role="status">正在加载书架…</p>
+    <div class="lib-progress" data-lib-progress hidden><div class="lib-progress-fill" data-lib-progress-fill></div><span data-lib-progress-text></span></div>
+    <div class="lib-shelves" data-lib-grid></div>
+
+    <aside class="card lib-disclaimer">
+      <strong>免责声明</strong>
+      <p>
+        本馆收录的书籍与文章仅用于站长个人学习、研究与收藏整理，访客仅可浏览封面与简介，本站不对外提供下载或传播。
+        相关作品版权归原作者及出版方所有。如权利人认为本站内容侵犯其合法权益，请联系站长，核实后将第一时间删除。
+      </p>
+    </aside>
+  </section>
+
+  <!-- 书籍详情 -->
+  <div class="modal-backdrop" data-lib-modal hidden>
+    <div class="modal-card lib-modal" role="dialog" aria-modal="true" aria-label="书籍详情" data-lib-modal-body></div>
+  </div>
+
+  <!-- EPUB 在线阅读器（仅站长） -->
+  <div class="lib-reader" data-lib-reader hidden>
+    <header class="lib-reader-bar">
+      <strong data-lib-reader-title></strong>
+      <span class="lib-reader-btns">
+        <button type="button" class="btn compact-btn" data-lib-reader-prev>上一页</button>
+        <button type="button" class="btn compact-btn" data-lib-reader-next>下一页</button>
+        <button type="button" class="btn compact-btn" data-lib-reader-close>关闭</button>
+      </span>
+    </header>
+    <div class="lib-reader-view" data-lib-reader-view></div>
+  </div>
+</BaseLayout>
+
+<script src="../scripts/apps.ts"></script>

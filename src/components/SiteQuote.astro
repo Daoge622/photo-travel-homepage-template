@@ -1,0 +1,10 @@
+---
+interface Props {
+  quote: { text: string; credit: string; source: string };
+}
+const { quote } = Astro.props;
+---
+<figure class="site-quote">
+  <blockquote cite={quote.source}>{quote.text}</blockquote>
+  <figcaption><cite><a href={quote.source}>{quote.credit}</a></cite></figcaption>
+</figure>

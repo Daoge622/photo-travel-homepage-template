@@ -1,0 +1,413 @@
+@font-face {
+  font-family: Inter;
+  src: url("/fonts/inter-latin-wght.woff2") format("woff2-variations");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ph-paper: #08080a;
+  --ph-card: #121216;
+  --ph-raised: #1a191f;
+  --ph-ink: #f6f1e6;
+  --ph-muted: #c2b8a5;
+  --ph-soft: #857c6c;
+  --ph-accent: #e5c17b;
+  --ph-ochre: #f6dfaa;
+  --ph-line: #28231c;
+  --ph-line-hover: #58462c;
+  --ph-button: linear-gradient(135deg, #ebd08c 0%, #c89742 54%, #efd494 100%);
+  --ph-button-text: #120e08;
+  --color-primary: var(--ph-accent) !important;
+  --color-positive: var(--ph-accent) !important;
+  color-scheme: dark;
+}
+
+html, body, .content, .widget, .page {
+  font-family: Inter, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", system-ui, sans-serif !important;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  background: var(--ph-paper) !important;
+  color: var(--ph-muted);
+  overflow-x: hidden !important;
+  color-scheme: dark;
+}
+
+.content-bounds {
+  max-width: min(1420px, 100%) !important;
+  padding-inline: 14px !important;
+}
+
+.page {
+  padding-top: 0.75rem;
+}
+
+.page-columns {
+  gap: 18px !important;
+}
+
+/* 顶栏与标志 */
+.header-container {
+  padding-top: 0.3rem;
+}
+
+.header {
+  background: linear-gradient(180deg, #16161b 0%, #101014 100%) !important;
+  border: 1px solid #322a1e !important;
+  border-radius: 16px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.08), 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.logo {
+  display: flex !important;
+  align-items: center;
+  margin-right: 12px;
+}
+
+.logo img {
+  display: none;
+}
+
+.logo-container .logo-text,
+header .logo-text {
+  color: var(--ph-ink) !important;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* 资讯卡片 */
+.widget-content:not(.widget-content-frameless) {
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, #16161b 0%, #101014 100%) !important;
+  border: 1px solid var(--ph-line) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 232, 182, 0.08),
+    0 2px 6px rgba(0, 0, 0, .55),
+    0 14px 36px rgba(0, 0, 0, .5) !important;
+}
+
+.widget-header {
+  padding-inline: 4px;
+  margin-bottom: 8px;
+}
+
+.widget-header h2,
+.widget-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.25rem !important;
+  letter-spacing: 0.04em !important;
+  font-weight: 700 !important;
+  color: var(--ph-ink) !important;
+}
+
+.widget-header h2::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--ph-accent);
+  box-shadow: 0 0 8px rgba(235, 196, 118, 0.6);
+}
+
+/* 分栏页签 (量子位 / 黑客新闻 / 科技资讯) */
+.widget-group-header .widget-header {
+  gap: 8px !important;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--ph-card);
+  border: 1px solid var(--ph-line);
+  width: fit-content;
+}
+
+.widget-group-title {
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  font-size: 1.3rem !important;
+  font-weight: 600 !important;
+  color: var(--ph-muted) !important;
+  transition: background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+.widget-group-title:hover {
+  color: var(--ph-ink) !important;
+}
+
+.widget-group-title-current {
+  background: var(--ph-button) !important;
+  color: var(--ph-button-text) !important;
+}
+
+/* =====================================================
+   现代杂志 Bento 网格：彻底改造 detailed-list 新闻列表
+   ===================================================== */
+.widget-type-rss .list.list-gap-24 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.widget-type-rss .list.list-gap-24 > li {
+  margin-top: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 12px !important;
+  padding: 15px;
+  border-radius: 16px;
+  background: var(--ph-card);
+  border: 1px solid var(--ph-line);
+  transition:
+    transform .26s cubic-bezier(.22, 1, .36, 1),
+    background-color .24s ease,
+    border-color .24s ease,
+    box-shadow .26s ease;
+}
+
+.widget-type-rss .list.list-gap-24 > li:hover {
+  transform: translateY(-3px);
+  background: var(--ph-raised);
+  border-color: var(--ph-line-hover);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .55), 0 0 22px rgba(212, 165, 76, .12);
+}
+
+.collapsible-container:not(.container-expanded) > .collapsible-item {
+  display: none !important;
+}
+
+/* 头条新闻卡片：横跨双列，黑金杂志封面排版 */
+.widget-type-rss .list.list-gap-24 > li:first-child {
+  grid-column: 1 / -1;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 20px !important;
+  padding: 18px;
+  background: linear-gradient(145deg, #1b1711 0%, #121116 100%);
+  border-color: #4f3f26;
+  box-shadow: inset 0 1px 0 rgba(255, 232, 180, 0.12), 0 10px 28px rgba(0, 0, 0, .45);
+}
+
+.widget-type-rss .list.list-gap-24 > li:first-child .rss-detailed-thumbnail {
+  width: 245px;
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+.widget-type-rss .list.list-gap-24 > li:first-child .rss-detailed-thumbnail > * {
+  width: 100% !important;
+  height: 152px !important;
+  aspect-ratio: 16 / 10;
+}
+
+.widget-type-rss .list.list-gap-24 > li:first-child a.size-h3 {
+  font-size: 1.92rem !important;
+  line-height: 1.34 !important;
+  font-weight: 700 !important;
+}
+
+/* 其余网格卡片题图：16:9 精致圆角封面 + 微缩放 */
+.widget-type-rss .list.list-gap-24 > li:not(:first-child) .rss-detailed-thumbnail {
+  width: 100%;
+  margin: 0 !important;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.widget-type-rss .list.list-gap-24 .rss-detailed-thumbnail {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ph-raised);
+}
+
+/* 无真实图片时不展示空占位图框，保持杂志卡片清爽 */
+.widget-type-rss .list.list-gap-24 .rss-detailed-thumbnail:not(:has(img)) {
+  display: none !important;
+}
+
+.widget-type-rss .list.list-gap-24 > li:not(:first-child) .rss-detailed-thumbnail > * {
+  width: 100% !important;
+  height: 144px !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px !important;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.widget-type-rss .list.list-gap-24 > li .rss-detailed-thumbnail > * {
+  object-fit: cover;
+  border-radius: 12px !important;
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+}
+
+.widget-type-rss .list.list-gap-24 > li:hover .rss-detailed-thumbnail > * {
+  transform: scale(1.035);
+}
+
+/* 彻底清除十年前老式蓝/紫超链接质感 */
+.color-primary-if-not-visited,
+.color-primary-if-not-visited:not(:visited),
+.widget-type-rss a.size-h3,
+.widget-type-custom-api a.size-h4,
+.widget-type-releases a {
+  color: var(--ph-ink) !important;
+  font-weight: 650 !important;
+  line-height: 1.42 !important;
+  letter-spacing: -0.018em;
+  text-decoration: none !important;
+  transition: color .18s ease;
+}
+
+.color-primary-if-not-visited:visited {
+  color: var(--ph-muted) !important;
+}
+
+.widget-type-rss li:hover a.size-h3,
+.color-primary-if-not-visited:hover,
+.widget-type-rss a.size-h3:hover {
+  color: var(--ph-accent) !important;
+}
+
+.rss-detailed-description {
+  color: var(--ph-muted) !important;
+  font-size: 1.32rem !important;
+  line-height: 1.58 !important;
+  margin-top: 8px !important;
+}
+
+/* 胶囊式时间与媒体标签 */
+.widget-type-rss .list-horizontal-text {
+  margin-top: 8px !important;
+  display: flex;
+  align-items: center;
+  gap: 8px !important;
+  flex-wrap: wrap;
+}
+
+.widget-type-rss .list-horizontal-text > li:not(:first-child)::before,
+.widget-type-rss .list-horizontal-text > li::after {
+  display: none !important;
+  content: none !important;
+}
+
+.widget-type-rss .list-horizontal-text > li:first-child {
+  font-size: 1.15rem;
+  color: var(--ph-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.widget-type-rss .list-horizontal-text > li:nth-child(2) a {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ph-raised);
+  color: var(--ph-accent) !important;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+.widget-type-rss .list-horizontal-text > li:nth-child(2) a:hover {
+  background: var(--ph-card);
+  color: var(--ph-ochre) !important;
+}
+
+/* 短列表与右侧 GitHub / Releases 条目美化 */
+.widget-type-rss .list.list-gap-14 > li,
+.widget-type-custom-api .list.list-gap-10 > li,
+.widget-type-releases .list > li {
+  margin-top: 0 !important;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background-color .18s ease, transform .18s ease;
+}
+
+.widget-type-rss .list.list-gap-14 > li + li,
+.widget-type-custom-api .list.list-gap-10 > li + li {
+  border-top: 1px solid var(--ph-line);
+}
+
+.widget-type-rss .list.list-gap-14 > li:hover,
+.widget-type-custom-api .list.list-gap-10 > li:hover,
+.widget-type-releases .list > li:hover {
+  background: var(--ph-raised);
+  transform: translateX(2px);
+}
+
+/* 展开更多按钮美化 */
+.expand-toggle-button,
+.collapsible-container + button {
+  margin-top: 14px !important;
+  border-radius: 999px !important;
+  padding: 6px 16px !important;
+  border: 1px solid var(--ph-line) !important;
+  background: var(--ph-card) !important;
+  color: var(--ph-accent) !important;
+  font-weight: 600 !important;
+  transition: all .2s ease;
+}
+
+.expand-toggle-button:hover,
+.collapsible-container + button:hover {
+  background: var(--ph-button) !important;
+  color: var(--ph-button-text) !important;
+}
+
+/* 窄屏与移动兼容 */
+@media (max-width: 720px) {
+  .widget-type-rss .list.list-gap-24 {
+    grid-template-columns: 1fr;
+  }
+  .widget-type-rss .list.list-gap-24 > li:first-child {
+    flex-direction: column !important;
+    align-items: stretch;
+  }
+  .widget-type-rss .list.list-gap-24 > li:first-child .rss-detailed-thumbnail {
+    width: 100%;
+  }
+  .widget-type-rss .list.list-gap-24 > li:first-child .rss-detailed-thumbnail > * {
+    height: 175px !important;
+  }
+}
+
+/* 页脚收紧 */
+footer, .footer {
+  font-size: 13px;
+  color: var(--ph-soft);
+  padding-block: 14px 20px !important;
+}
+
+footer a, .footer a {
+  color: var(--ph-accent) !important;
+  font-weight: 600;
+}
+
+/* 现代极简黑金滚动条（彻底避免浅色刺眼滚动条） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3a3021 #0a0a0d;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a3021;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c89b48;
+}

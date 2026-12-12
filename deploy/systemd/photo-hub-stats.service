@@ -1,0 +1,13 @@
+[Unit]
+Description=Photo & Travel Homepage host stats snapshot
+
+[Service]
+Type=oneshot
+ExecStart=/opt/photo-hub/scripts/collect-stats.sh
+Nice=10
+MemoryMax=16M
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/photo-hub/stats
+NoNewPrivileges=yes

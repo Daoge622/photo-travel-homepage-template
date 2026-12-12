@@ -1,0 +1,21 @@
+[Unit]
+Description=Photo & Travel Homepage news board (Glance, 127.0.0.1:8081)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=photohub
+Group=photohub
+WorkingDirectory=/opt/photo-hub/glance
+ExecStart=/usr/local/bin/glance --config /opt/photo-hub/glance/glance.yml
+Restart=on-failure
+RestartSec=3
+MemoryMax=96M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
