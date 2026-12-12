@@ -101,12 +101,23 @@ const geoRequests = new Map<GeoResolution, Promise<GeoCache>>();
 function loadGeoData(resolution: GeoResolution): Promise<GeoCache> {
   let pending = geoRequests.get(resolution);
   if (!pending) {
-    pending = fetch(`/assets/geo/countries-${resolution}m.json`)
-      .then(async (response) => {
+    // 中国轮廓使用标准地图国界（DataV.GeoAtlas，源自天地图审图数据），含台湾、藏南、阿克赛钦、南海诸岛与十段线；
+    // 世界底图里的台湾等独立要素一并剔除，避免出现地图缺失
+    pending = Promise.all([
+      fetch(`/assets/geo/countries-${resolution}m.json`),
+      fetch('/assets/geo/china.json?v=1'),
+    ])
+      .then(async ([response, chinaResponse]) => {
         if (!response.ok) throw new Error(`地图加载失败 (${response.status})`);
+        if (!chinaResponse.ok) throw new Error(`国界加载失败 (${chinaResponse.status})`);
         const topology = await response.json();
-        const land = feature(topology, topology.objects.countries) as unknown as GeoJSON.FeatureCollection;
-        return { land, china: land.features.find((country) => String(country.id) === '156') ?? null };
+        const china = (await chinaResponse.json()) as GeoJSON.Feature;
+        const world = feature(topology, topology.objects.countries) as unknown as GeoJSON.FeatureCollection;
+        const land: GeoJSON.FeatureCollection = {
+          type: 'FeatureCollection',
+          features: [...world.features.filter((country) => !['156', '158'].includes(String(country.id))), china],
+        };
+        return { land, china };
       })
       .catch((error) => {
         geoRequests.delete(resolution);
@@ -614,8 +625,15 @@ export class FootprintMapController {
         this.streetZoom = Math.max(this.streetZoom, 12.5);
       }
     } else if (mode === 'china') {
-      this.centerLngLat = [104.5, 33.5];
-      this.streetZoom = 4.6;
+      // 按画布尺寸自适应，完整容纳中国全境（含台湾、南海诸岛，约 73°–135.1°E、3.4°–53.6°N）
+      const mercY = (lat: number) => Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360));
+      const fw = Math.max(240, this.wrap.clientWidth - 24);
+      const fh = Math.max(200, this.wrap.clientHeight - 24);
+      const zx = Math.log2((fw * 360) / (256 * (135.6 - 72.8)));
+      const zy = Math.log2((fh * 2 * Math.PI) / (256 * (mercY(54.2) - mercY(2.8))));
+      const midY = (mercY(54.2) + mercY(2.8)) / 2;
+      this.centerLngLat = [104.2, (Math.atan(Math.sinh(midY)) * 180) / Math.PI];
+      this.streetZoom = Math.max(2.4, Math.min(5.2, Math.min(zx, zy)));
     } else {
       this.centerLngLat = [45, 30];
       this.streetZoom = 2.0;
